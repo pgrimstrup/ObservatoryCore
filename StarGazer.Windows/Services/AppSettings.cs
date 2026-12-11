@@ -49,5 +49,14 @@ namespace StarGazer.UI.Services
         {
         }
 
+        public Task LoadSettings()
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task SaveSettings()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

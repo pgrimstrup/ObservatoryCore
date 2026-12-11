@@ -1,6 +1,4 @@
 ﻿using System.IO;
-using Concentus.Oggfile;
-using Concentus.Structs;
 using Microsoft.Extensions.Logging;
 using NAudio.Ogg;
 using NAudio.Wave;

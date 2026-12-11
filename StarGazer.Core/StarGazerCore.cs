@@ -45,6 +45,8 @@ namespace StarGazer
 
         public IServiceProvider Services => _serviceProvider;
 
+        public IAppSettings Settings => _settings;
+
         public IEnumerable<IObservatoryPlugin> ActivePlugins => _pluginManager.ActivePlugins;
 
         public async Task<IEnumerable<IObservatoryPlugin>> InitializeAsync()

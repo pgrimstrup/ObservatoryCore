@@ -15,7 +15,7 @@
       <RowDefinition Height="24"></RowDefinition>
     </Grid.RowDefinitions>
 
-    <
+    
 
     <syncfusion:Ribbon x:Name="Ribbon" EnableSimplifiedLayoutMode="True" LayoutMode="Simplified">
       <syncfusion:RibbonTab Caption="Home" IsChecked="True">

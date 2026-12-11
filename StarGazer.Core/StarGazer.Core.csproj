@@ -60,9 +60,5 @@
     <ProjectReference Include="..\StarGazer.Framework\StarGazer.Framework.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Logging\" />
-  </ItemGroup>
-
 
 </Project>

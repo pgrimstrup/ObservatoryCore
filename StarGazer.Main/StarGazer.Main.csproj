@@ -1,0 +1,42 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.12" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.12" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.12" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+
+    <!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
+    <PackageReference Condition="'$(Configuration)' == 'Debug'" Include="Avalonia.Diagnostics" Version="11.3.12" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.3" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.3" />
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <PackageReference Include="NAudio.Extras" Version="2.2.1" />
+    <PackageReference Include="NAudio.Vorbis" Version="1.5.0" />
+    <PackageReference Include="NVorbis" Version="0.10.5" />
+    <PackageReference Include="System.Drawing.Common" Version="10.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ObservatoryFramework\ObservatoryFramework.csproj" />
+    <ProjectReference Include="..\Opus.Net\NAudio.Ogg.csproj" />
+    <ProjectReference Include="..\StarGazer.Botanist\StarGazer.Botanist.csproj" />
+    <ProjectReference Include="..\StarGazer.Bridge\StarGazer.Bridge.csproj" />
+    <ProjectReference Include="..\StarGazer.Colonization\StarGazer.Colonization.csproj" />
+    <ProjectReference Include="..\StarGazer.Core\StarGazer.Core.csproj" />
+    <ProjectReference Include="..\StarGazer.EDSM\StarGazer.EDSM.csproj" />
+    <ProjectReference Include="..\StarGazer.Explorer\StarGazer.Explorer.csproj" />
+    <ProjectReference Include="..\StarGazer.Framework\StarGazer.Framework.csproj" />
+    <ProjectReference Include="..\StarGazer.Herald\StarGazer.Herald.csproj" />
+  </ItemGroup>
+</Project>

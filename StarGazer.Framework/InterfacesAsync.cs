@@ -122,6 +122,7 @@ namespace StarGazer.Framework.Interfaces
         public Task<Status> GetStatusAsync();
 
         public IServiceProvider Services { get; }
+        public IAppSettings Settings { get; }
 
         public IEnumerable<IObservatoryPlugin> ActivePlugins { get; }
 

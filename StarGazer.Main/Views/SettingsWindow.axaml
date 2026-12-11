@@ -1,0 +1,87 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:StarGazer.Main.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="600"
+        x:Class="StarGazer.Main.Views.SettingsWindow"
+        x:DataType="vm:SettingsViewModel"
+        ShowInTaskbar="False" WindowStartupLocation="CenterScreen" CanResize="False"
+        RequestedThemeVariant="Dark" Width="600" Height="600"
+        Title="Settings">
+    <Grid>
+        <Design.DataContext>
+            <!-- This only sets the DataContext for the previewer in an IDE,
+                 to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+            <vm:SettingsViewModel />
+        </Design.DataContext>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TabControl Margin="4" x:Name="SettingsTabControl" >
+            <TabItem Header="App Settings" DataContext="{Binding}">
+                <StackPanel Orientation="Vertical">
+                    <Grid Margin="6,4">
+                        <Label FontSize="16" Foreground="Silver" BorderThickness="0,0,0,1" BorderBrush="Silver" >Log Monitoring</Label>
+                        <Label FontSize="12" Foreground="Silver" Content="{Binding CoreVersion}" HorizontalAlignment="Right"></Label>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Margin="6,4">
+                        <Label Width="130" VerticalAlignment="Center">Journal Folder</Label>
+                        <TextBox Width="320" Text="{Binding JournalFolder}"></TextBox>
+                        <Button Width="75" Margin="8,0,0,0" HorizontalContentAlignment="Center" Click="BrowseJournalFolder_Click">Browse</Button>
+                    </StackPanel>
+                    <CheckBox  Margin="6,4" IsChecked="{Binding StartMonitor}">Start Log Monitoring on Startup</CheckBox>
+                    <CheckBox  Margin="6,4" IsChecked="{Binding StartReadAll}">Read all Log Entries on Startup</CheckBox>
+                    <CheckBox  Margin="6,4" IsChecked="{Binding AllowUnsigned}">Allow Unsigned Plugins</CheckBox>
+                    <StackPanel Orientation="Horizontal" Margin="6,4">
+                        <Label Width="250" VerticalAlignment="Center">Google Text to Speech API Key</Label>
+                        <TextBox Width="320" Text="{Binding GoogleTextToSpeechApiKey}"></TextBox>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="6,4">
+                        <Label Width="250" VerticalAlignment="Center">Azure Text to Speech API Key</Label>
+                        <TextBox Width="320" Text="{Binding AzureTextToSpeechApiKey}"></TextBox>
+                    </StackPanel>
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="Inbuilt Notifiers" DataContext="{Binding}">
+                <StackPanel>
+                    <Grid Margin="6,4">
+                        <Label FontSize="16" Foreground="Silver" BorderThickness="0,0,0,1" BorderBrush="Silver" >Voice Notifier</Label>
+                        <Label FontSize="12" Foreground="Silver" Content="{Binding CoreVersion}" HorizontalAlignment="Right"></Label>
+                    </Grid>
+                    <CheckBox Margin="6,4" IsChecked="{Binding InbuiltVoiceEnabled}">Enabled</CheckBox>
+                    <StackPanel Orientation="Horizontal" Margin="6,4">
+                        <Label Width="180" VerticalAlignment="Center">Selected Voice</Label>
+                        <ComboBox Width="200" ItemsSource="{Binding InbuiltVoiceNames}" SelectedValue="{Binding VoiceName}"></ComboBox>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="6,4">
+                        <Label Width="180" VerticalAlignment="Center">Volume (0 to 100)</Label>
+                        <Slider Width="200" VerticalAlignment="Center" Value="{Binding VoiceVolume, FallbackValue=75}" Minimum="0" Maximum="100"></Slider>
+                        <Label Content="{Binding VoiceVolume, FallbackValue=75}" VerticalAlignment="Center"></Label>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="6,4">
+                        <Label Width="180" VerticalAlignment="Center">Rate (0 to 100)</Label>
+                        <Slider Width="200" VerticalAlignment="Center" Value="{Binding VoiceRate}" Minimum="0" Maximum="100"></Slider>
+                        <Label Content="{Binding VoiceRate, FallbackValue=50}" VerticalAlignment="Center"></Label>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="6,4">
+                        <CheckBox Margin="4,4" IsChecked="{Binding VoiceWelcomeMessage}">Speak Welcome message on Startup</CheckBox>
+                        <Button Width="100" Margin="150,0,0,0" HorizontalContentAlignment="Center" Click="OnTestClicked">Test Voice</Button>
+                    </StackPanel>
+
+                    <Label FontSize="16" Foreground="Silver" BorderThickness="0,0,0,1" BorderBrush="Silver" Margin="6,4">Popup Notifier</Label>
+                    <CheckBox Margin="6,4" IsChecked="{Binding InbuiltPopupsEnabled}">Enabled</CheckBox>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+
+        <Border Grid.Row="1" BorderThickness="0,1,0,0" BorderBrush="Silver" Padding="8,4">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Width="75" Margin="4" HorizontalContentAlignment="Center" Click="OkClicked" IsDefault="True">OK</Button>
+                <Button Width="75" Margin="4" HorizontalContentAlignment="Center" Click="CancelClicked" IsCancel="True">Cancel</Button>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

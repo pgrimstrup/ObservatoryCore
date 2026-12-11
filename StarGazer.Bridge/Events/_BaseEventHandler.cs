@@ -9,6 +9,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using Observatory.Framework.Files;
 using Observatory.Framework.Files.Journal;
 using Observatory.Framework.Files.ParameterTypes;
 using StarGazer.Framework;
@@ -197,6 +198,8 @@ namespace StarGazer.Bridge.Events
         {
             if (String.IsNullOrWhiteSpace(name))
                 return name;
+
+            name = name.Replace("Site:", "Site", StringComparison.OrdinalIgnoreCase);
 
             if (GameState.CurrentSystem.StarSystem == null || name.Length < GameState.CurrentSystem.StarSystem.Length || !name.StartsWith(GameState.CurrentSystem.StarSystem, StringComparison.OrdinalIgnoreCase))
                 return name;

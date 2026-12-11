@@ -67,7 +67,7 @@ namespace StarGazer.UI
             builder.AddSingleton<IAppSettings, AppSettings>();
             builder.AddSingleton<HttpClient>();
 
-            builder.AddTransient<IDebugPlugins, DebugPlugins>();
+            builder.AddTransient<IPluginsList, DebugPlugins>();
             builder.AddTransient<IMainFormDispatcher, AppDispatcher>();
 
             using var root = RegistryKey.OpenBaseKey(RegistryHive.CurrentUser, RegistryView.Default);

@@ -25,9 +25,9 @@ namespace StarGazer.Framework.Interfaces
         event EventHandler<JournalEventArgs> StatusUpdate;
     }
 
-    public interface IDebugPlugins
+    public interface IPluginsList
     {
-        IDictionary<string, string> PluginTypes { get; }
+        IDictionary<string, string> Plugins { get; }
     }
 
     public interface IMainFormDispatcher
@@ -59,6 +59,9 @@ namespace StarGazer.Framework.Interfaces
         public bool InbuiltPopupsEnabled { get; set; }
         public Dictionary<string, double> GridFontSizes { get; set; }
         public string CoreVersion { get; }
+
+        public Task LoadSettings();
+        public Task SaveSettings();
     }
 
     public interface IVoiceNotificationQueue

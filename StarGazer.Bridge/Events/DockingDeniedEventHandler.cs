@@ -14,6 +14,8 @@ namespace StarGazer.Bridge.Events
                     stationName = name + " Flight";
             if (journal.StationName.Contains("EXT_PANEL_ColonisationShip"))
                 stationName = journal.StationName.Split(';').Last().Trim() + " Flight";
+            if (stationName.Contains("Orbital Construction Site:", StringComparison.OrdinalIgnoreCase))
+                stationName = stationName.Replace("Orbital Construction Site:", "", StringComparison.OrdinalIgnoreCase);
 
             var log = new BridgeLog(journal);
             log.TitleSsml.Append("Flight Operations");

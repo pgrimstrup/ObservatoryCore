@@ -25,6 +25,7 @@ namespace StarGazer.Bridge.Events
                 string destination = journal.Name;
                 if (destination.Contains("EXT_PANEL_ColonisationShip"))
                     destination = destination.Split(';').Last().Trim();
+                destination = destination.Replace("Site:", "Site", StringComparison.OrdinalIgnoreCase);
 
                 var fuelStar = journal.StarClass.IsFuelStar() ? ", a fuel star" : "";
                 log.DetailSsml

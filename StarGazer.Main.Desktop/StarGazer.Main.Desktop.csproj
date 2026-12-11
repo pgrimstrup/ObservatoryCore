@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!--If you are willing to use Windows/MacOS native APIs you will need to create 3 projects.
+    One for Windows with net8.0-windows TFM, one for MacOS with net8.0-macos and one with net8.0 TFM for Linux.-->
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.12" />
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <PackageReference Include="NAudio.Extras" Version="2.2.1" />
+    <PackageReference Include="NAudio.Vorbis" Version="1.5.0" />
+    <PackageReference Include="NVorbis" Version="0.10.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ObservatoryFramework\ObservatoryFramework.csproj" />
+    <ProjectReference Include="..\Opus.Net\NAudio.Ogg.csproj" />
+    <ProjectReference Include="..\StarGazer.Botanist\StarGazer.Botanist.csproj" />
+    <ProjectReference Include="..\StarGazer.Bridge\StarGazer.Bridge.csproj" />
+    <ProjectReference Include="..\StarGazer.Colonization\StarGazer.Colonization.csproj" />
+    <ProjectReference Include="..\StarGazer.Core\StarGazer.Core.csproj" />
+    <ProjectReference Include="..\StarGazer.EDSM\StarGazer.EDSM.csproj" />
+    <ProjectReference Include="..\StarGazer.Explorer\StarGazer.Explorer.csproj" />
+    <ProjectReference Include="..\StarGazer.Framework\StarGazer.Framework.csproj" />
+    <ProjectReference Include="..\StarGazer.Herald\StarGazer.Herald.csproj" />
+    <ProjectReference Include="..\StarGazer.Main\StarGazer.Main.csproj" />
+  </ItemGroup>
+</Project>

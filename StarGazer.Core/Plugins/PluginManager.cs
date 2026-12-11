@@ -81,15 +81,15 @@ namespace StarGazer.Plugins
             }
 
             // Load plugins listed in the app.config
-            var solutionPlugins = _core.Services.GetRequiredService<IDebugPlugins>();
+            var solutionPlugins = _core.Services.GetRequiredService<IPluginsList>();
             if (solutionPlugins != null)
             {
-                foreach (var name in solutionPlugins.PluginTypes.Keys)
+                foreach (var name in solutionPlugins.Plugins.Keys)
                 {
-                    var type = Type.GetType(solutionPlugins.PluginTypes[name], false);
+                    var type = Type.GetType(solutionPlugins.Plugins[name], false);
                     if (type == null)
                     {
-                        Debug.WriteLine($"Plugin {name} ({solutionPlugins.PluginTypes[name]}) not found");
+                        Debug.WriteLine($"Plugin {name} ({solutionPlugins.Plugins[name]}) not found");
                     }
                     else
                     {
